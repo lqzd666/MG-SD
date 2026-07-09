@@ -8,6 +8,7 @@ DATASET_PATH="${DATASET_PATH:-${PROJECT_DIR}/datasets/v6_pilot20_seed123.jsonl}"
 OUTPUT_DIR="${OUTPUT_DIR:-${PROJECT_DIR}/entity_eval_v6_rebuild/${PRESET}_pilot20}"
 CUDA_VISIBLE_DEVICES_LIST="${CUDA_VISIBLE_DEVICES_LIST:-0,1,4,5}"
 SAMPLE_COUNT="${SAMPLE_COUNT:-20}"
+SEED="${SEED:-123}"
 TARGET_MODEL="${TARGET_MODEL:-/data/models/Qwen3-32B}"
 DRAFT_MODEL="${DRAFT_MODEL:-/data/models/Qwen3-8B}"
 TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-4}"
@@ -67,6 +68,7 @@ python3 run_entity_eval_v6.py \
   --cuda-visible-devices "${CUDA_VISIBLE_DEVICES_LIST}" \
   --base-tolerance "${BASE_TOLERANCE}" \
   --sample-count "${SAMPLE_COUNT}" \
+  --seed "${SEED}" \
   --eval-gold-chars "${EVAL_GOLD_CHARS}"
 
 echo "Completed preset=${PRESET}; output=${OUTPUT_DIR}"

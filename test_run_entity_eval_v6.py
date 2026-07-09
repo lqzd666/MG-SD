@@ -49,6 +49,13 @@ class RunEntityEvalV6Tests(unittest.TestCase):
 
     self.assertEqual(args.preset, "v7-risk-score")
 
+  def test_shell_runner_forwards_seed_to_python_runner(self):
+    runner = Path(__file__).parent / "scripts" / "run_v6_entity_eval.sh"
+    text = runner.read_text(encoding="utf-8")
+
+    self.assertIn('SEED="${SEED:-123}"', text)
+    self.assertIn('--seed "${SEED}"', text)
+
   def test_build_server_env_strips_stale_custom_gate_variables(self):
     env = build_server_env(
       {
